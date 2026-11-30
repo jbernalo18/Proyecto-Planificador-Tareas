@@ -1,7 +1,8 @@
 import { TaskManager }  from "./taskManager.js";
 
 export class Proyecto{
-    constructor(nombre,color){
+    constructor(id,nombre,color){
+        this.id=id;
         this.nombre=nombre;
         this.color=color
         this.gestorTareas= new TaskManager(nombre);

@@ -291,6 +291,7 @@
     padding: 4px 4px 14px;
     scrollbar-width: thin;
     scrollbar-color: rgba(255,255,255,.25) transparent;
+
   }
 
   .tarjeta-fecha-fila{
@@ -298,6 +299,7 @@
   align-items:center;
   justify-content:space-between;
   gap:6px;
+  
 }
 
 .tarjeta-prioridad{

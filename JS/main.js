@@ -1,6 +1,7 @@
+import { getAllProyectos,saveProyecto } from "./api.js";
 import { pintarTarjeta, pintarColumnas, renderizarTareas } from "./dom.js";
 import { ValidarFormulario, limpiarMensajes } from "./validaciones.js";
-import { Proyecto } from "./project.js";
+import { Proyecto  } from "./project.js";
 
 const colorLabradorita= "#fff";
 const proyectos = [];
@@ -77,32 +78,24 @@ botonCrearProyecto.addEventListener("click", () => {
     campoNuevoProyecto.focus();
 });
 
-botonConfirmarProyecto.addEventListener("click", () => {
+botonConfirmarProyecto.addEventListener("click", async() => {
     const nombreProyectoConfirmado = campoNuevoProyecto.value.trim();
     if (nombreProyectoConfirmado === "") {
         return;
     }
+    try {
+        const guardado = await saveProyecto({ nombre: nombreProyectoConfirmado });
+        const nuevoProyecto = new Proyecto(guardado.id, guardado.nombre, colorLabradorita);
+        proyectos.push(nuevoProyecto);
 
-    const nuevoProyecto = new Proyecto(nombreProyectoConfirmado, colorLabradorita);
-    proyectos.push(nuevoProyecto);
+        campoNuevoProyecto.value = "";
+        filaNuevoProyecto.classList.add("lista-oculta");
 
-    campoNuevoProyecto.value = "";
-    filaNuevoProyecto.classList.add("lista-oculta");
-
-    const itemListaProyecto = document.createElement("li");
-    itemListaProyecto.style.listStyle = "none";
-    const botonProyecto = document.createElement("button");
-    const spanPunto = document.createElement("span");
-    spanPunto.classList.add("punto");
-    botonProyecto.append(spanPunto, " ", nombreProyectoConfirmado);
-    itemListaProyecto.append(botonProyecto);
-    botonCrearProyecto.before(itemListaProyecto);
-
-    botonProyecto.addEventListener("click", () => {
+        agregarProyectoALista(nuevoProyecto);
         seleccionarProyecto(nuevoProyecto);
-    });
-
-    seleccionarProyecto(nuevoProyecto);
+    } catch (error) {
+        console.error(error.message);
+    }
 });
 
 
@@ -284,11 +277,22 @@ contenedorTareas.addEventListener("click",(e)=>{
 
 });
 
-if (proyectoAct) {
-    columnas = pintarColumnas(proyectoAct, contenedorTareas);
-    proyectoAct.gestorTareas.load();
-    renderizarTareas(proyectoAct.gestorTareas.getTodasTareas(), columnas);
+async function traerProyectos(){
+    try {
+        const proyectosApi = await getAllProyectos();
+        proyectosApi.forEach((p) => {
+            const proyecto = new Proyecto(p.id, p.nombre, colorLabradorita);
+            proyectos.push(proyecto);
+            agregarProyectoALista(proyecto);
+        });
+        if (proyectos.length > 0) {
+            mensajeBienvenida.classList.add("mensaje-bienvenida-oculto");
+        }
+    } catch (error) {
+        console.error(error.message);
+    }
 }
+traerProyectos();
 
 //FUNCIONES
 
@@ -319,4 +323,22 @@ function aplicarTema(tema) {
         iconoTema.src = "./assets/iconos/icons_sun.svg";
         iconoTema.alt = "Icono Sol Tema";
     }
+}
+
+
+//listeners
+
+function agregarProyectoALista(proyecto) {
+    const itemListaProyecto = document.createElement("li");
+    itemListaProyecto.style.listStyle = "none";
+    const botonProyecto = document.createElement("button");
+    const spanPunto = document.createElement("span");
+    spanPunto.classList.add("punto");
+    botonProyecto.append(spanPunto, " ", proyecto.nombre);
+    itemListaProyecto.append(botonProyecto);
+    botonCrearProyecto.before(itemListaProyecto);
+
+    botonProyecto.addEventListener("click", () => {
+        seleccionarProyecto(proyecto);
+    });
 }
