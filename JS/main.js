@@ -1,4 +1,4 @@
-import { getAllProyectos,saveProyecto } from "./api.js";
+import { getAllProyectos,saveProyecto, getAllTareas,saveTarea,deleteTarea,updateTarea } from "./api.js";
 import { pintarTarjeta, pintarColumnas, renderizarTareas } from "./dom.js";
 import { ValidarFormulario, limpiarMensajes } from "./validaciones.js";
 import { Proyecto  } from "./project.js";
@@ -156,66 +156,93 @@ botonAnadirEtiq.addEventListener("click",()=>{
         itemEtiqueta.appendChild(botonEliminarEtiqueta);
         
         botonGuardarEtiqueta.addEventListener("click",()=>{
-            const nombreEtiqueta=inputEtiqueta.value.trim();
-            const colorEtiqueta=colorElegido;
-            const etiquetaGuardada=document.createElement("span");
-            etiquetaGuardada.textContent=nombreEtiqueta;
-            etiquetaGuardada.classList.add("etiqueta-tarjeta");
-            etiquetaGuardada.style.background=colorEtiqueta;
-            ulEtiquetas.replaceChild(etiquetaGuardada,itemEtiqueta);
-            
-        });
-        botonEliminarEtiqueta.addEventListener("click",()=>{
-            itemEtiqueta.remove();
-        });
+            const nombreEtiqueta = inputEtiqueta.value.trim();
+            const colorEtiqueta = colorElegido;
 
+            const etiquetaGuardada = document.createElement("span");
+            etiquetaGuardada.textContent = nombreEtiqueta;
+            etiquetaGuardada.classList.add("etiqueta-tarjeta");
+            etiquetaGuardada.style.background = colorEtiqueta;
+
+            const botonEliminar=document.createElement("button");
+            botonEliminar.textContent ="×";
+            botonEliminar.type="button"
+            botonEliminar.classList.add("eliminar-etiqueta");
+
+            botonEliminar.addEventListener("click", () => {
+                etiquetaGuardada.remove();
+            });
+
+            etiquetaGuardada.appendChild(botonEliminar);
+
+            ulEtiquetas.replaceChild(etiquetaGuardada, itemEtiqueta);
+        });
 });
 
-formularioTarea.addEventListener("submit", (e)=> {
-    e.preventDefault(); //evita que la pagina se recargue
+function leerFormularioTarea() {
+    const etiquetas =[...document.querySelectorAll("#contenedor-etiquetas .etiqueta-tarjeta")].map((span) => ({
+        nombre: span.childNodes[0].textContent,
+        color: span.style.background
+    }));
 
-    if(ValidarFormulario()===true){//validmos el formulario,, si el resultado es true se crea la tarea
-        const etiquetas = [];
-        document.querySelectorAll("#contenedor-etiquetas .etiqueta-tarjeta").forEach((span) => {
-        etiquetas.push({ nombre: span.textContent, color: span.style.background });
-        });
-        const nuevaTarea={
-            nombre:document.getElementById("campo-nombre-tarjeta").value.trim(),
-            descripcion:document.getElementById("campo-descripcion-tarjeta").value.trim(),
-            asignadoA: document.getElementById("campo-asignacion-tarjeta").value.trim(),
-            fechaDeEntrega: document.getElementById("campo-fecha-tarjeta").value,
-            estado: document.querySelector('input[name="estado-tarjeta"]:checked').value,
-            etiquetas: etiquetas,
-            prioridad: document.querySelector('input[name="prioridad-tarjeta"]:checked').value
-        }
+    return{
+        nombre: document.getElementById("campo-nombre-tarjeta").value.trim(),
+        descripcion: document.getElementById("campo-descripcion-tarjeta").value.trim(),
+        asignadoA: document.getElementById("campo-asignacion-tarjeta").value.trim(),
+        fechaDeEntrega: document.getElementById("campo-fecha-tarjeta").value,
+        estado: document.querySelector('input[name="estado-tarjeta"]:checked').value,
+        etiquetas,
+        prioridad: document.querySelector('input[name="prioridad-tarjeta"]:checked').value
+    };
+}
 
-        //el gestor coloca el ID y guarda la atrea
-        if (idEdicion === null) {
-            proyectoAct.gestorTareas.agregarTarea(nuevaTarea);
-        } else {
-            proyectoAct.gestorTareas.editarTarea(idEdicion, nuevaTarea);
-            idEdicion = null;
-        }
-        renderizarTareas(proyectoAct.gestorTareas.getTodasTareas(),columnas)
-        proyectoAct.gestorTareas.save(); 
-        seccionFormulario.classList.remove("abierta");
-        formularioTarea.reset();
-        document.getElementById("contenedor-etiquetas").innerHTML = "";
-        limpiarMensajes();
-        botonGuardarEditar.textContent = "Guardar tarea";
-        console.table(proyectoAct.gestorTareas.getTodasTareas());
+function resetearFormularioTarea() {
+    seccionFormulario.classList.remove("abierta");
+    formularioTarea.reset();
+    document.getElementById("contenedor-etiquetas").innerHTML = "";
+    limpiarMensajes();
+    botonGuardarEditar.textContent = "Guardar tarea";
+}
 
-        
-    }else{
+formularioTarea.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (ValidarFormulario() !== true) {
         const primerError = formularioTarea.querySelector(".texto-error");
-        if (primerError) {
-        primerError.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }    
+        if (primerError) primerError.focus();
+        return;
     }
 
+    const nuevaTarea = leerFormularioTarea();
 
+    try {
+        if (idEdicion === null) {
+            await saveTarea(nuevaTarea, proyectoAct.id);
+        } else {
+            await updateTarea(idEdicion, nuevaTarea, proyectoAct.id);
+            idEdicion = null;
+        }
 
+        const todas = await getAllTareas();
+        proyectoAct.gestorTareas.tareas = todas.filter((t) => t.proyectoId === proyectoAct.id);
+        renderizarTareas(proyectoAct.gestorTareas.getTodasTareas(), columnas);
+        resetearFormularioTarea();
+        console.table(proyectoAct.gestorTareas.getTodasTareas());
+    } catch (error) {
+        console.error(error.message);
+    }
 });
+
+
+
+
+
+
+
+
+
+
+/////////////////////////
 
 document.getElementById("contenedor-etiquetas").addEventListener("click", (e) => {
     const etiqueta = e.target.closest(".etiqueta-tarjeta");
@@ -227,31 +254,47 @@ document.getElementById("contenedor-etiquetas").addEventListener("click", (e) =>
 
 
 //listener targets tarjetas
-contenedorTareas.addEventListener("click",(e)=>{
+contenedorTareas.addEventListener("click",async (e)=>{
     const botonEliminar=e.target.closest(".tarjeta-eliminar")
     if(botonEliminar!==null){
         const tarjeta = botonEliminar.closest(".tarjta-tarea");
         const idAEliminar = Number(tarjeta.dataset.id);
-        proyectoAct.gestorTareas.borrarTarea(idAEliminar);
-        proyectoAct.gestorTareas.save(); 
-        renderizarTareas(proyectoAct.gestorTareas.getTodasTareas(), columnas);
+
+        try {
+            await deleteTarea(idAEliminar);
+            proyectoAct.gestorTareas.tareas = proyectoAct.gestorTareas.tareas.filter(
+                (tarea) => tarea.id !== idAEliminar
+            );
+            renderizarTareas(proyectoAct.gestorTareas.getTodasTareas(), columnas);
+        } catch (error) {
+            console.error("Error al eliminar la tarea:", error.message);
+        }
         return;
     }
-       const botonCheck = e.target.closest(".tarjeta-check");
+
+    const botonCheck = e.target.closest(".tarjeta-check");
     if (botonCheck !== null) {
         const tarjeta = botonCheck.closest(".tarjta-tarea");
         const idACompletar = Number(tarjeta.dataset.id);
-        proyectoAct.gestorTareas.actualizarEstadoTarea(idACompletar, "HECHO");
-        renderizarTareas(proyectoAct.gestorTareas.getTodasTareas(), columnas);
-        proyectoAct.gestorTareas.save(); 
+        const tarea = proyectoAct.gestorTareas.buscarTareaID(idACompletar);
+        try {
+            const tareaActualizada = { ...tarea, estado: "HECHO" };
+            await updateTarea(idACompletar, tareaActualizada, proyectoAct.id);
+            proyectoAct.gestorTareas.actualizarEstadoTarea(idACompletar, "HECHO");
+            renderizarTareas(proyectoAct.gestorTareas.getTodasTareas(), columnas);
+
+        } catch (error) {
+            console.error("Error al completar la tarea:", error.message);
+        }
         return;
-    } // actualizamos DOM
+    }
+
     const botonEditar = e.target.closest(".boton-editar-tarjeta")
     if(botonEditar!=null){
         botonGuardarEditar.textContent = "Actualizar";
 
         const tarjeta = botonEditar.closest(".tarjta-tarea");
-        
+
         const id = Number(tarjeta.dataset.id);
         const tarea = proyectoAct.gestorTareas.buscarTareaID(id);
         idEdicion = id;
@@ -295,19 +338,24 @@ async function traerProyectos(){
 traerProyectos();
 
 //FUNCIONES
-
-function seleccionarProyecto(proyecto) {
-mensajeBienvenida.classList.add("mensaje-bienvenida-oculto");
-    btnAbrirFormulario.disabled = false;
+async function seleccionarProyecto(proyecto){
+    mensajeBienvenida.classList.add("mensaje-bienvenida-oculto");
+    btnAbrirFormulario.disabled=false;
     btnAbrirFormulario.title = "";
     proyectoAct = proyecto;
     nombreProyectoActual.textContent = proyectoAct.nombre;
     columnas = pintarColumnas(proyectoAct, contenedorTareas);
-    proyectoAct.gestorTareas.load();
-    renderizarTareas(proyectoAct.gestorTareas.getTodasTareas(), columnas);
     cerrarSelector();
-}
 
+    try {
+        const tareasAll = await getAllTareas();
+        proyectoAct.gestorTareas.tareas =tareasAll.filter((t) => t.proyectoId === proyecto.id);
+    } catch (error) {
+        console.error(error.message);
+        proyectoAct.gestorTareas.tareas = [];
+    }
+    renderizarTareas(proyectoAct.gestorTareas.getTodasTareas(), columnas);
+}
 function cerrarSelector() {
     listaProyectos.classList.add("lista-oculta");
     overlaySelector.classList.add("lista-oculta");

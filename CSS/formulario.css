@@ -241,10 +241,23 @@ input[type=date]{
 }
 
 #btn-crear-etiqueta:hover{
-  background:#D3ECEA;
+  background:transparent;
   border-color:var(--turquesa);
   transform:translateY(-1px);
   box-shadow:0 4px 12px color-mix(in srgb, var(--turquesa) 25%, transparent);
+}
+
+.eliminar-etiqueta {
+    display: none;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.etiqueta-tarjeta:hover .eliminar-etiqueta {
+    display: inline;
 }
 
 .item-etiqueta{
@@ -271,13 +284,7 @@ input[type=date]{
   position: relative;
 }
 
-.etiqueta-tarjeta:hover::after{
-  content: "✕";
-  margin-left: 4px;
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--rojo);
-}
+
 
 .boton-guardar-etiqueta,
 .boton-eliminar-etiqueta{
@@ -328,7 +335,9 @@ input[type=date]{
 }
 
 .boton-color.elegido{
-  border:2.5px solid var(--petroleo);
+  border:2.5px solid var(--form-texto);
+  outline:2px solid var(--form-borde-campo);
+  outline-offset:2px;
 }
 
 .form-acciones{

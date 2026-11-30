@@ -16,6 +16,34 @@ const estadoAFront={
 
 };
 
+
+function tareaAServidor(tarea, proyectoId) {
+    return {
+        nombre: tarea.nombre,
+        descripcion: tarea.descripcion,
+        estado: estadoAServidor[tarea.estado],
+        asignadoA: tarea.asignadoA,
+        fechaLimite: tarea.fechaDeEntrega,
+        prioridad: tarea.prioridad.toUpperCase(),
+        etiquetas: tarea.etiquetas,
+        proyectoId: proyectoId
+    };
+}
+
+function tareaAFront(tarea) {
+    return {
+        id: tarea.id,
+        nombre: tarea.nombre,
+        descripcion: tarea.descripcion,
+        estado: estadoAFront[tarea.estado],
+        asignadoA: tarea.asignadoA,
+        fechaDeEntrega: tarea.fechaLimite,
+        prioridad: tarea.prioridad.toLowerCase(),
+        proyectoId: tarea.proyectoId,
+        etiquetas: tarea.etiquetas
+    };
+}
+
 /**funcion reusar*/
 async function readReponse(response) {
     if(!response.ok){
@@ -71,32 +99,35 @@ export async function findProyectosByNombre(nombre) {
 /*tarea*/
 export async function getAllTareas(){
     const response =await fetch(`${url_api}/tareas`);
-    return await readReponse(response);
+    const tareas=  await readReponse(response);
+    return tareas.map(tareaAFront);
 }
 
-export async function saveTarea(tarea){
+export async function saveTarea(tarea, proyectoId){
     const response = await fetch(`${url_api}/tareas`,{
         method:"POST",
         headers:{"Content-Type": "application/json"},
-        body:JSON.stringify(tarea)
+        body:JSON.stringify(tareaAServidor(tarea, proyectoId))
     });
-    return await readReponse(response);
+    const tareaGuardada=  await readReponse(response);
+    return tareaAFront(tareaGuardada);
 }
 
-export async function updateTarea(id,tarea){
+export async function updateTarea(id,tarea, proyectoId){
         const response = await fetch(`${url_api}/tareas/${id}`, {
         method:"PUT",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify(tarea)
+        body:JSON.stringify(tareaAServidor(tarea, proyectoId))
     });
-    return await readReponse(response);
+    const tareaGuardada=  await readReponse(response);
+    return tareaAFront(tareaGuardada);
 }
 
 export async function deleteTarea(id){
     const response = await fetch(`${url_api}/tareas/${id}`, {
         method:"DELETE"
     });
-    return await readReponse(response);
+    return await readReponse(response)
 }
 export async function findTareasByNombre(nombre){
     const response= await fetch(`${url_api}/tareas/buscar?nombre=${encodeURIComponent(nombre)}`);
@@ -105,7 +136,8 @@ export async function findTareasByNombre(nombre){
 
 export async function getTareasById(id){
     const response = await fetch(`${url_api}/tareas/${id}`)
-    return await readReponse(response);
+    const tarea=  await readReponse(response)
+    return tareaAFront(tarea);
 }
 /*usuario*/
 export async function getAllUsuarios(){
@@ -115,7 +147,7 @@ export async function getAllUsuarios(){
 }
 
 export async function getUsuarioById(id){
-    const response = await fetch(`${url_api}/usuarios/${id}`);
+    const response = await fetch(`${url_api}/usuarios/${id}`)
     return await readReponse(response);
 }
 
@@ -141,7 +173,7 @@ export async function deleteUsuario(id){
     const response = await fetch(`${url_api}/usuarios/${id}`, {
         method: "DELETE"
     });
-    return await readReponse(response);
+    return await readReponse(response)
 
 }
 
