@@ -10,7 +10,7 @@
   --verde-agua:#5FA79A;
   --dorado:#D9A441;
   --ambar:#B9792B;
-  --rojo:#ff3f35;
+  --rojo:#ad231b;
   --radio:8px;
 }
 
@@ -373,19 +373,8 @@ input[type=date]{
   transform: translateY(-1px);
 }
 
-#btn-crear{
-  background: var(--form-btn-primario-fondo);
-  color: var(--form-btn-primario-texto);
-  border: 1px solid transparent;
 
-}
 
-#btn-crear :hover{
-  background:var(--turquesa);
-  border-color:var(--turquesa);
-  transform:translateY(-2px);
-  box-shadow:0 8px 20px color-mix(in srgb, var(--turquesa) 38%, transparent);
-}
 
 .boton-color{
   height:16px;
@@ -415,30 +404,29 @@ input[type=date]{
 }
 
 
+
+.btn-primario,
+#btn-crear{
+  color:#fff;
+  background:var(--tablero-boton);
+  border:1px solid transparent;
+  border-radius:10px;
+  font-size:15px;
+  transition:background-color .2s, color .2s, border-color .2s, transform .15s, box-shadow .2s;
+}
+
 .btn-primario{
   margin-bottom:10px;
   padding:6px 14px;
-  color:#fff;
-  border:1px solid var(--petroleo);
-  font-size: 15px;
-  border-radius: 10px;
-  background-color: color-mix(in srgb, var(--petroleo) 50%, var(--turquesa) 50%);
 }
 
-.btn-primario:hover:not(:disabled){
-  background:var(--turquesa);
-  border-color:var(--turquesa);
-  transform:translateY(-2px);
-  box-shadow:0 8px 20px color-mix(in srgb, var(--turquesa) 38%, transparent);
-}
-
+.btn-primario:hover:not(:disabled),
 #btn-crear:hover{
-  background: var(--form-btn-guardar-hover-bg);
-  color: var(--form-btn-guardar-hover-color);
-  transform: translateY(-2px);
-  box-shadow: var(--form-btn-guardar-hover-sombra);
+  color:var(--form-btn-guardar-hover-color);
+  background:var(--form-btn-guardar-hover-bg);
+  transform:translateY(-2px);
+  box-shadow:var(--form-btn-guardar-hover-sombra);
 }
-
 
 /*celular */
 @media (max-width:760px){

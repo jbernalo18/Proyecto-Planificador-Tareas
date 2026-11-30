@@ -1,4 +1,17 @@
-const url_api = "http://localhost:8080/api/ladora";
+const url_api ="http://localhost:8080/api/ladora";
+const url_auth ="http://localhost:8080/api/auth";
+
+function obtenerHeadersAuth(){
+    const token = localStorage.getItem("token");
+    if (!token){
+        throw new Error("No hay una sesión iniciada.");
+    }
+    return {"Authorization": `Bearer ${token}`};
+}
+
+function obtenerHeaders(){
+    return {"Content-Type": "application/json",...obtenerHeadersAuth()};
+}
 const estadoAServidor={
     "POR HACER": "POR_HACER",
     "EN PROCESO": "EN_PROCESO",
@@ -56,7 +69,11 @@ async function readReponse(response) {
 }
 /*proyecto*/
 export async function getAllProyectos(){
-    const response=await fetch(`${url_api}/proyectos`);
+    const response=await fetch(`${url_api}/proyectos`,{
+        method:"GET",
+        headers: obtenerHeadersAuth()
+    });
+
     return await readReponse(response);
 
 }
@@ -64,7 +81,7 @@ export async function getAllProyectos(){
 export async function saveProyecto(proyecto) {
     const response = await fetch(`${url_api}/proyectos`, {
         method:"POST",
-        headers:{"Content-Type":"application/json"},
+        headers: obtenerHeaders(),
         body:JSON.stringify(proyecto)
     });
     return await readReponse(response);
@@ -72,33 +89,40 @@ export async function saveProyecto(proyecto) {
 
 export async function deleteProyecto(id){
     const response = await fetch(`${url_api}/proyectos/${id}`, {
-        method:"DELETE"
+        method:"DELETE",
+        headers: obtenerHeadersAuth()
     });
     return await readReponse(response);
 }
 
 export async function getProyectosById(id) {
-    const response = await fetch(`${url_api}/proyectos/${id}`)
+    const response = await fetch(`${url_api}/proyectos/${id}`,{
+        headers: obtenerHeadersAuth()
+    })
     return await readReponse(response);
 }
 
 export async function updateProyecto(id, proyecto) {
     const response = await fetch(`${url_api}/proyectos/${id}`, {
         method:"PUT",
-        headers:{ "Content-Type": "application/json" },
+        headers: obtenerHeaders(),
         body:JSON.stringify(proyecto)
     });
     return await readReponse(response);
 }
 
 export async function findProyectosByNombre(nombre) {
-    const response = await fetch(`${url_api}/proyectos/buscar?nombre=${encodeURIComponent(nombre)}`);
+    const response = await fetch(`${url_api}/proyectos/buscar?nombre=${encodeURIComponent(nombre)}`,{
+        headers: obtenerHeadersAuth()
+    });
     return await readReponse(response);
 }
 
 /*tarea*/
 export async function getAllTareas(){
-    const response =await fetch(`${url_api}/tareas`);
+    const response =await fetch(`${url_api}/tareas`,{
+        headers: obtenerHeadersAuth()
+    });
     const tareas=  await readReponse(response);
     return tareas.map(tareaAFront);
 }
@@ -106,7 +130,7 @@ export async function getAllTareas(){
 export async function saveTarea(tarea, proyectoId){
     const response = await fetch(`${url_api}/tareas`,{
         method:"POST",
-        headers:{"Content-Type": "application/json"},
+        headers: obtenerHeaders(),
         body:JSON.stringify(tareaAServidor(tarea, proyectoId))
     });
     const tareaGuardada=  await readReponse(response);
@@ -116,7 +140,7 @@ export async function saveTarea(tarea, proyectoId){
 export async function updateTarea(id,tarea, proyectoId){
         const response = await fetch(`${url_api}/tareas/${id}`, {
         method:"PUT",
-        headers:{"Content-Type":"application/json"},
+        headers: obtenerHeaders(),
         body:JSON.stringify(tareaAServidor(tarea, proyectoId))
     });
     const tareaGuardada=  await readReponse(response);
@@ -125,36 +149,46 @@ export async function updateTarea(id,tarea, proyectoId){
 
 export async function deleteTarea(id){
     const response = await fetch(`${url_api}/tareas/${id}`, {
-        method:"DELETE"
+        method:"DELETE",
+        headers: obtenerHeadersAuth()
     });
     return await readReponse(response)
 }
 export async function findTareasByNombre(nombre){
-    const response= await fetch(`${url_api}/tareas/buscar?nombre=${encodeURIComponent(nombre)}`);
-    return await readReponse(response);
+    const response= await fetch(`${url_api}/tareas/buscar?nombre=${encodeURIComponent(nombre)}`,{
+        headers: obtenerHeadersAuth()
+    });
+    const tareas= await readReponse(response);
+    return tareas.map(tareaAFront);
 }
 
 export async function getTareasById(id){
-    const response = await fetch(`${url_api}/tareas/${id}`)
+    const response = await fetch(`${url_api}/tareas/${id}`,{
+        headers: obtenerHeadersAuth()
+    })
     const tarea=  await readReponse(response)
     return tareaAFront(tarea);
 }
 /*usuario*/
 export async function getAllUsuarios(){
-    const response = await fetch(`${url_api}/usuarios`);
+    const response = await fetch(`${url_api}/usuarios`, {
+        headers: obtenerHeadersAuth()
+    });
     return await readReponse(response);
 
 }
 
 export async function getUsuarioById(id){
-    const response = await fetch(`${url_api}/usuarios/${id}`)
+    const response = await fetch(`${url_api}/usuarios/${id}`, {
+        headers: obtenerHeadersAuth()
+    })
     return await readReponse(response);
 }
 
 export async function saveUsuario(usuario){
     const response = await fetch(`${url_api}/usuarios`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: obtenerHeaders(),
         body: JSON.stringify(usuario)
     });
     return await readReponse(response);
@@ -163,7 +197,7 @@ export async function saveUsuario(usuario){
 export async function updateUsuario(id, usuario){
     const response = await fetch(`${url_api}/usuarios/${id}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: obtenerHeaders(),
         body: JSON.stringify(usuario)
     });
     return await readReponse(response);
@@ -171,13 +205,37 @@ export async function updateUsuario(id, usuario){
 
 export async function deleteUsuario(id){
     const response = await fetch(`${url_api}/usuarios/${id}`, {
-        method: "DELETE"
+        method: "DELETE",
+        headers: obtenerHeadersAuth()
     });
     return await readReponse(response)
 
 }
 
 export async function getUsuarioByCorreo(correo){
-    const response = await fetch(`${url_api}/usuarios/buscar?correo=${encodeURIComponent(correo)}`);
+    const response = await fetch(`${url_api}/usuarios/buscar?correo=${encodeURIComponent(correo)}`, {
+        headers: obtenerHeadersAuth()
+    });
+    return await readReponse(response);
+}
+
+/*auth*/
+export async function login(correo, contrasenia) {
+    const response = await fetch(`${url_auth}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ correo, contrasenia })
+    });
+    const data = await readReponse(response);
+    localStorage.setItem("token", data.token);
+    return data;
+}
+
+export async function register(nombre, correo, contrasenia) {
+    const response = await fetch(`${url_auth}/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre, correo, contrasenia })
+    });
     return await readReponse(response);
 }

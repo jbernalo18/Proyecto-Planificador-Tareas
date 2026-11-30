@@ -235,13 +235,6 @@ formularioTarea.addEventListener("submit", async (e) => {
 
 
 
-
-
-
-
-
-
-
 /////////////////////////
 
 document.getElementById("contenedor-etiquetas").addEventListener("click", (e) => {
@@ -250,7 +243,6 @@ document.getElementById("contenedor-etiquetas").addEventListener("click", (e) =>
         etiqueta.remove();
     }
 });
-
 
 
 //listener targets tarjetas
@@ -320,6 +312,8 @@ contenedorTareas.addEventListener("click",async (e)=>{
 
 });
 
+
+//FUNCIONES
 async function traerProyectos(){
     try {
         const proyectosApi = await getAllProyectos();
@@ -329,15 +323,14 @@ async function traerProyectos(){
             agregarProyectoALista(proyecto);
         });
         if (proyectos.length > 0) {
-            mensajeBienvenida.classList.add("mensaje-bienvenida-oculto");
-        }
+            await seleccionarProyecto(proyectos[0]);        }
     } catch (error) {
         console.error(error.message);
     }
 }
 traerProyectos();
 
-//FUNCIONES
+
 async function seleccionarProyecto(proyecto){
     mensajeBienvenida.classList.add("mensaje-bienvenida-oculto");
     btnAbrirFormulario.disabled=false;
@@ -373,8 +366,6 @@ function aplicarTema(tema) {
     }
 }
 
-
-//listeners
 
 function agregarProyectoALista(proyecto) {
     const itemListaProyecto = document.createElement("li");

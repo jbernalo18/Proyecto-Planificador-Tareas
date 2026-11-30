@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Ládora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/header.css">
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/login.css">
+</head>
+<body>
+    <header>
+        <div class="div-header">
+            <div class="div-izq-header">
+                <img src="../assets/imagenes/cristal-logo.svg" alt="Logo Ládora" class="logo-imagen">
+                <a href="../formulario.html" class="nombre-ladora">Ládora</a>
+            </div>
+            <div class="div-der-header">
+                <a href="../formulario.html" class="inicio-header">Inicio</a>
+            </div>
+        </div>
+    </header>
+
+    
+    
+    <section class="login-seccion">
+        <div class="login-div">
+            <div class="login-cabecera">
+                <img class="login-logo" src="../assets/imagenes/cristal-logo.svg" alt="Logo Ládora">
+                <h1>Iniciar sesión</h1>
+                <p>Entra para ver tus proyectos.</p>
+            </div>
+
+            <form id="form-login" novalidate>
+                <div class="mb-3 form-campo-correo-login">
+                    <label for="campo-correo-login" class="form-label">Correo</label>
+                    <input type="email" class="form-control" id="campo-correo-login" placeholder="correo@ejemplo.com" required>
+                </div>
+                <div class="mb-3 form-campo-contrasenia-login">
+                    <label for="campo-contrasenia-login" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="campo-contrasenia-login" required>
+                </div>
+                <p class="mensaje-campo" id="error-login"></p>
+                <div class="d-grid form-acciones-login">
+                <button type="submit" class="btn btn-primario" id="btn-iniciar-sesion">Entrar</button>               
+                 </div>
+            <p class="login-enlace">¿No tienes cuenta? <a href="./registro.html">Regístrate</a></p>
+            </form>
+        </div>
+    </section>
+
+    <script type="module" src="../JS/login.js"></script>
+</body>
+</html>

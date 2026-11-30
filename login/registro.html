@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta | Ládora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/header.css">
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/login.css">
+</head>
+<body>
+    <header>
+        <div class="div-header">
+            <div class="div-izq-header">
+                <img src="../assets/imagenes/cristal-logo.svg" alt="Logo Ládora" class="logo-imagen">
+                <a href="../formulario.html" class="nombre-ladora">Ládora</a>
+            </div>
+            <div class="div-der-header">
+                <a href="../formulario.html" class="inicio-header">Inicio</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="login-seccion">
+        <div class="login-div">
+            <div class="login-cabecera">
+                <img class="login-logo" src="../assets/imagenes/cristal-logo.svg" alt="Logo Ládora">
+                <h1>Crear cuenta</h1>
+                <p>Regístrate para empezar a organizar tus proyectos.</p>
+            </div>
+
+            <form id="form-registro" novalidate>
+                <div class="mb-3 form-campo-nombre-registro">
+                    <label for="campo-nombre-registro" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="campo-nombre-registro" placeholder="Tu nombre" required>
+                </div>
+
+                <div class="mb-3 form-campo-correo-registro">
+                    <label for="campo-correo-registro" class="form-label">Correo</label>
+                    <input type="email" class="form-control" id="campo-correo-registro" placeholder="correo@ejemplo.com" required>
+                </div>
+
+                <div class="mb-3 form-campo-contrasenia-registro">
+                    <label for="campo-contrasenia-registro" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="campo-contrasenia-registro" required>
+                </div>
+
+                <div class="mb-3 form-campo-confirmar-registro">
+                    <label for="campo-confirmar-registro" class="form-label">Confirmar contraseña</label>
+                    <input type="password" class="form-control" id="campo-confirmar-registro" required>
+                </div>
+
+                <p class="mensaje-campo" id="error-registro"></p>
+
+                <div class="d-grid form-acciones-login">
+                    <button type="submit" class="btn btn-primario" id="btn-registrarse">Crear cuenta</button>
+                </div>
+
+                <p class="login-enlace">¿Ya tienes cuenta? <a href="./login.html">Inicia sesión</a></p>
+            </form>
+        </div>
+    </section>
+
+    <script type="module" src="../JS/registro.js"></script>
+</body>
+</html>

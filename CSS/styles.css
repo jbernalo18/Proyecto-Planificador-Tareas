@@ -44,7 +44,7 @@
 
 [data-tema="claro"]{
   --tablero-fondo:linear-gradient(135deg, #E8EDF5, #EDE8F4);
-  --tablero-columna:color-mix(in srgb, #fff 65%, transparent);
+  --tablero-columna:color-mix(in srgb, #FFFFFFB8 65%, transparent);
   --tablero-columna-borde:#C9D3E3;
   --tablero-texto:#182643;
   --tablero-texto-suave:color-mix(in srgb, #182643 70%, transparent);
@@ -494,4 +494,21 @@ background:var(--tablero-hover);
   background:color-mix(in srgb, var(--tablero-acento) 40%, transparent);
 
 
+}
+
+body,
+.formulario-div,
+.form-cabecera,
+.form-columna-izquierda,
+.form-columna-derecha,
+.form-acciones,
+input,
+textarea,
+button,
+label {
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
 }

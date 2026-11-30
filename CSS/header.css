@@ -88,6 +88,8 @@ button:focus-visible{
 }
 
 .boton-iniciar-sesion-header{
+    display: inline-block;
+    text-decoration: none;
     color: #fff;
     border: 1px solid var(--linea);
     padding: 6px 13px;
@@ -98,6 +100,14 @@ button:focus-visible{
     transition:transform 0.4s ease;
 
 }
+.boton-iniciar-sesion-header:hover{
+  background: var(--form-btn-guardar-hover-bg);
+  color: var(--form-btn-guardar-hover-color);
+  transform: translateY(-2px);
+  box-shadow: var(--form-btn-guardar-hover-sombra);
+
+}
+
 
 
 
