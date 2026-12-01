@@ -110,7 +110,7 @@
 
   .contenedor-tareas {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 16px;
   }
 
@@ -511,4 +511,101 @@ label {
         color 0.4s ease,
         border-color 0.4s ease,
         box-shadow 0.4s ease;
+}
+
+@media (max-width:900px){
+  .tareas-seccion{
+    padding:20px 24px;
+  }
+}
+
+@media (max-width:600px){
+  .tareas-seccion{
+    padding:16px;
+
+    
+  }
+
+  .tareas-div{
+    gap:12px;
+  }
+
+  .columna-tarjetas{
+    max-height:none;
+    overflow:visible;
+
+
+  }
+
+  .mensaje-bienvenida{
+    margin:24px auto 0;
+    padding:24px 16px;
+  }
+
+  #lista-proyectos{
+    min-width:200px;
+    max-width:calc(100vw - 32px);
+
+
+  }
+
+  #fila-nuevo-proyecto input{
+    font-size:1rem;
+
+
+  }
+}
+
+@media (pointer:coarse){
+  .btn-primario,
+  .selector-proyecto > button,
+  #lista-proyectos button,
+  #btn-nuevo-proyecto,
+  #fila-nuevo-proyecto input,
+  #fila-nuevo-proyecto button{
+    min-height:44px;
+  }
+
+  #fila-nuevo-proyecto input{
+    padding:10px 12px;
+  }
+
+  #fila-nuevo-proyecto input:focus{
+    padding:9px 11px;
+  }
+
+  .tarjeta-check{
+    width:22px;
+    height:22px;
+    margin-top:2px;
+  }
+
+  .boton-editar-tarjeta{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:28px;
+    height:28px;
+  }
+
+  .boton-editar-tarjeta img{
+    width:18px;
+    height:18px;
+  }
+
+  .tarjeta-eliminar{
+    padding:8px 14px;
+    font-size:.8rem;
+  }
+
+  .tarjta-tarea:hover{
+    transform:none;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{
+    transition:none !important;
+    animation:none !important;
+  }
 }

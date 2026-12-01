@@ -97,7 +97,7 @@ button{
 /*columnas*/
 form{
   display:grid;
-  grid-template-columns:1.9fr 1fr;
+  grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);
 }
 
 .form-columna-izquierda,
@@ -428,10 +428,51 @@ input[type=date]{
   box-shadow:var(--form-btn-guardar-hover-sombra);
 }
 
-/*celular */
-@media (max-width:760px){
+@media (max-width:900px){
   form{
-    grid-template-columns:1fr;
+    grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  }
+
+  .form-columna-izquierda,
+  .form-columna-derecha{
+    min-width:0;
+    padding:16px 20px;
+  }
+
+  .form-acciones{
+    padding:14px 20px;
+  }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width:760px){
+  .formulario-seccion{
+    padding:8px;
+    overscroll-behavior:contain;
+  }
+
+  .formulario-div{
+    overflow:clip;
+    border-radius:12px;
+  }
+
+  .form-cabecera{
+    padding:8px 16px;
+  }
+
+
+
+
+  form{
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  .form-columna-izquierda,
+  .form-columna-derecha{
+    min-width:0;
+    padding:16px;
+
+    gap:16px;
   }
 
   .form-columna-izquierda{
@@ -440,6 +481,117 @@ input[type=date]{
 
   .form-columna-derecha{
     border-left:0;
-    border-top:1px solid var(--linea);
+    border-top:1px solid var(--form-linea);
+
+
+
+  }
+
+  .mensaje-campo{
+    margin-top:-10px;
+  }
+
+  input[type=date]{
+    min-width:0;
+  }
+
+  .form-campo-descripcion-tarjeta textarea{
+    min-height:110px;
+  }
+
+  .form-campo-estado-tarjeta{
+    display:grid;
+
+    grid-template-columns:repeat(2,minmax(0,1fr));
+
+
+
+  }
+
+  .form-campo-estado-tarjeta.prio{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .form-campo-estado-tarjeta p{
+    grid-column:1 / -1;
+  }
+
+  .form-campo-estado-tarjeta label{
+    justify-content:center;
+    min-height:44px;
+    padding:8px 10px;
+    font-size:0.875rem;
+  }
+
+  #btn-crear-etiqueta{
+    min-height:44px;
+    padding:8px 16px;
+    font-size:0.875rem;
+
+
+  }
+
+  .item-etiqueta{
+    flex-wrap:wrap;
+    gap:10px;
+
+
+  }
+
+  .item-etiqueta input[type=text]{
+    flex:1 1 100%;
+    width:100%;
+    min-height:44px;
+    padding:8px 12px;
+  }
+
+  .boton-color{
+    width:32px;
+    height:32px;
+  }
+
+  .boton-guardar-etiqueta,
+  .boton-eliminar-etiqueta{
+    width:40px;
+    height:40px;
+    font-size:16px;
+  }
+
+
+  .form-acciones{
+    position:sticky;
+    bottom:0;
+    z-index:2;
+    gap:10px;
+    padding:12px 16px max(12px, env(safe-area-inset-bottom));
+    background:var(--form-fondo);
+    box-shadow:0 -6px 14px color-mix(in srgb, #000 12%, transparent);
+
+
+  }
+
+  .form-acciones button{
+    flex:1;
+    min-height:44px;
+
+  }
+}
+
+
+@media (max-width:900px)and(max-height:500px){
+  .form-acciones{
+    position:static;
+    box-shadow:none;
+
+
+
+  }
+}
+
+@media (hover:none){
+  .eliminar-etiqueta{
+    display:inline;
+
+
   }
 }

@@ -108,9 +108,56 @@ button:focus-visible{
 
 }
 
+@media (max-width:600px){
+
+  header{
+    padding:0 12px;
+  }
+
+  .logo-imagen{
+    width:32px;
+    height:36px;
+  }
+
+  .nombre-ladora{
+    white-space:nowrap;
+  }
+
+  .div-der-header{
+    gap:12px;
+  }
+
+  .div-der-header a{
+    white-space:nowrap;
+    font-size:14px;
+  }
+
+  .boton-tema-header{
+    flex:none;
+    width:40px;
+    height:40px;
+  }
+
+  .boton-iniciar-sesion-header{
+
+    padding:8px 12px;
+  }
+}
 
 
 
+@media (max-width:480px){
+  .mi-cuenta-header{
+    display:none;
+
+  }
+}
+
+@media (max-width:380px){
+  .inicio-header{
+    display:none;
+  }
+}
 
 
 
