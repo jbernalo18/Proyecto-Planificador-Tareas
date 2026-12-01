@@ -1,5 +1,5 @@
-const url_api ="http://localhost:8080/api/ladora";
-const url_auth ="http://localhost:8080/api/auth";
+const url_api ="https://ladora-api-jb-dev-b71d0.containers.snapdeploy.app/api/ladora";
+const url_auth ="https://ladora-api-jb-dev-b71d0.containers.snapdeploy.app/api/auth";
 
 function obtenerHeadersAuth(){
     const token = localStorage.getItem("token");

@@ -29,18 +29,18 @@ const botonGuardarEditar = document.getElementById("btn-crear")
 
 let idEdicion = null;
 const paletaEtiqueta = [    
-    "linear-gradient(135deg, #7DB8FF80, #2563EB80)", // azul eléctrico
-    "linear-gradient(135deg, #8FA0F580, #3B3FC980)", // índigo
+    "linear-gradient(135deg, #7DB8FF80, #2563EB80)", // azul elctrico
+    "linear-gradient(135deg, #8FA0F580, #3B3FC980)", //indigo
     "linear-gradient(135deg, #C0A0F880, #7B3FE080)", // violeta
-    "linear-gradient(135deg, #F2A0DC80, #C73FB580)", // magenta
+    "linear-gradient(135deg, #F2A0DC80, #C73FB580)", //magenta
     "linear-gradient(135deg, #F7B49A80, #D9705A80)", // cobre
-    "linear-gradient(135deg, #F8C86A80, #C98A1B80)", // ámbar
+    "linear-gradient(135deg, #F8C86A80, #C98A1B80)", //ambar
     "linear-gradient(135deg, #CFD47A80, #7F8F2B80)", // oliva
-    "linear-gradient(135deg, #8EDCA880, #2E9E6A80)", // jade
+    "linear-gradient(135deg, #8EDCA880, #2E9E6A80)", //jade
     "linear-gradient(135deg, #6FE0C880, #14907F80)", // turquesa
-    "linear-gradient(135deg, #7FE3F080, #12A4C480)", // aqua
+    "linear-gradient(135deg, #7FE3F080, #12A4C480)", //aqua
     "linear-gradient(135deg, #A9D6FF80, #4C8FD680)", // azul hielo
-    "linear-gradient(135deg, #A8B8B080, #5E726880)"  // piedra
+    "linear-gradient(135deg, #A8B8B080, #5E726880)"  //piedra
     ]
 
 
